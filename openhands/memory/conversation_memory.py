@@ -16,9 +16,11 @@ from openhands.events.action import (
     CmdRunAction,
     FileEditAction,
     FileReadAction,
+    FunctionCallNotExistsAction,
     IPythonRunCellAction,
     MessageAction,
     TaskTrackingAction,
+    ValidationFailureAction,
 )
 from openhands.events.action.mcp import MCPAction
 from openhands.events.action.opencode import (
@@ -263,6 +265,10 @@ class ConversationMemory:
                 BrowseURLAction,
                 MCPAction,
                 TaskTrackingAction,
+                # Rejected tool calls. Keep the assistant message so the error
+                # observation is returned as the tool response for its call ID.
+                FunctionCallNotExistsAction,
+                ValidationFailureAction,
                 # OpenCode-style actions
                 GlobAction,
                 GrepAction,
