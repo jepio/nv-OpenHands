@@ -849,6 +849,9 @@ def get_default_sandbox_config_for_eval() -> SandboxConfig:
         api_key=os.environ.get('ALLHANDS_API_KEY', None),
         runtime_startup_env_vars={'NO_CHANGE_TIMEOUT_SECONDS': '30'},
         remote_runtime_api_url=os.environ.get('SANDBOX_REMOTE_RUNTIME_API_URL'),
+        # Prebuilt runtime image (RUNTIME=remote): the remote runtime starts it as is instead of building one
+        # from the instance image through the runtime API's /build.
+        runtime_container_image=os.environ.get('SANDBOX_RUNTIME_CONTAINER_IMAGE') or None,
         keep_runtime_alive=False,
         remote_runtime_init_timeout=3600,
         remote_runtime_api_timeout=120,
