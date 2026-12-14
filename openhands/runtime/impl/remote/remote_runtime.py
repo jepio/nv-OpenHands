@@ -104,6 +104,9 @@ class RemoteRuntime(ActionExecutionClient):
         )
         self.available_hosts: dict[str, int] = {}
         self._session_api_key: str | None = None
+        # Port of the action execution server inside the runtime. The runtime API returns the URL that reaches
+        # it, so any fixed port works; get_action_execution_server_startup_command needs one.
+        self.port = 60000
 
     def log(self, level: str, message: str, exc_info: bool | None = None) -> None:
         getattr(logger, level)(
